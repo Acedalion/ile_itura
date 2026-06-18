@@ -23,6 +23,7 @@ body {{
 """, unsafe_allow_html=True)
 
 
+
 # Initialize session state for properties
 if 'properties' not in st.session_state:
     st.session_state.properties = []
@@ -161,8 +162,8 @@ elif role == "Admin":
         st.session_state.admin_authenticated = False
 
     # Default admin credentials (override with env vars)
-    admin_email = st.secrets["admin_credentials"]["email"]
-    admin_password = st.secrets["admin_credentials"]["password"]
+    admin_email = st.secrets["ADMIN_EMAIL"]
+    admin_password = st.secrets["ADMIN_PASSWORD"]
 
     if not st.session_state.admin_authenticated:
         st.sidebar.markdown("**Admin Login**")
