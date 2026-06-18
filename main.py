@@ -9,7 +9,7 @@ role = st.sidebar.selectbox("Select Your Role", ["Landlord", "Tenant", "Admin"])
 
 # Set background based on role with iOS-like transition
 if role == "Tenant":
-    bg_color = "#03045E"  # custom blue
+    bg_color = "#050524"  # custom blue
 else:
     bg_color = "#D3D3D3"  # ash
 
@@ -21,6 +21,7 @@ body {{
 }}
 </style>
 """, unsafe_allow_html=True)
+
 
 # Initialize session state for properties
 if 'properties' not in st.session_state:
@@ -160,8 +161,8 @@ elif role == "Admin":
         st.session_state.admin_authenticated = False
 
     # Default admin credentials (override with env vars)
-    admin_email = os.environ.get("ADMIN_EMAIL", "adetola.coke@gmail")
-    admin_password = os.environ.get("ADMIN_PASSWORD", "vscode123")
+    admin_email = st.secrets["admin_credentials"]["email"]
+    admin_password = st.secrets["admin_credentials"]["password"]
 
     if not st.session_state.admin_authenticated:
         st.sidebar.markdown("**Admin Login**")
